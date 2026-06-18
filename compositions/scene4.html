@@ -1,0 +1,155 @@
+<template id="scene4-template">
+  <div data-composition-id="scene4" data-width="1920" data-height="1080">
+    <div class="scene-content">
+      <div class="prism-bg"></div>
+      
+      <div class="chaos-layer">
+         <div class="mess" style="top: 20%; left: 20%">req.timeout</div>
+         <div class="mess" style="top: 70%; left: 15%">CPU 100%</div>
+         <div class="mess" style="top: 30%; left: 70%">502 Bad Gateway</div>
+         <div class="mess" style="top: 80%; left: 60%">Memory Leak</div>
+         <div class="mess" style="top: 50%; left: 80%">Rebooting...</div>
+      </div>
+      
+      <div class="core-idea">
+         <svg viewBox="0 0 24 24" width="100" height="100">
+           <path fill="#ffe747" d="M12 2a7 7 0 00-7 7c0 2.38 1.19 4.47 3 5.74V17a1 1 0 001 1h6a1 1 0 001-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 00-7-7zM9 21a1 1 0 001 1h4a1 1 0 001-1v-1H9v1z"/>
+         </svg>
+      </div>
+      
+      <div class="ripple-ring"></div>
+      
+      <div class="structured-layout">
+         <div class="tier t-web">
+            <div class="arch-node web-node"><div class="label">API Node 1</div></div>
+            <div class="arch-node web-node"><div class="label">API Node 2</div></div>
+            <div class="arch-node web-node"><div class="label">API Node 3</div></div>
+            <div class="arch-node web-node"><div class="label">API Node 4</div></div>
+         </div>
+         <div class="tier t-db">
+            <div class="arch-node db-node"><div class="label">Master DB</div></div>
+            <div class="arch-node db-node"><div class="label">Read Replica</div></div>
+         </div>
+      </div>
+
+      <div class="data-streams">
+         <div class="stream" style="top: 400px; left: 420px"></div>
+         <div class="stream" style="top: 400px; left: 780px"></div>
+         <div class="stream" style="top: 400px; left: 1140px"></div>
+         <div class="stream" style="top: 400px; left: 1500px"></div>
+      </div>
+    </div>
+
+    <style>
+      [data-composition-id="scene4"] {
+        position: relative;
+        background-color: #1c1624;
+        font-family: "Inter", sans-serif;
+        color: #f4f1f8;
+        overflow: hidden;
+      }
+      [data-composition-id="scene4"] .scene-content {
+        position: relative; width: 100%; height: 100%;
+        display: flex; justify-content: center; align-items: center;
+      }
+      [data-composition-id="scene4"] .prism-bg {
+        position: absolute; inset: 0;
+        background: radial-gradient(circle at 50% 50%, #2d2734 0%, #1c1624 80%);
+      }
+      [data-composition-id="scene4"] .chaos-layer {
+        position: absolute; inset: 0;
+      }
+      [data-composition-id="scene4"] .mess {
+        position: absolute; font-family: "JetBrains Mono", monospace;
+        font-size: 32px; color: #ee5968; background: rgba(45, 39, 52, 0.8);
+        padding: 12px 24px; border-radius: 8px; border: 1px solid #ee5968;
+      }
+      [data-composition-id="scene4"] .core-idea {
+        position: absolute; width: 160px; height: 160px;
+        background: #2d2734; border-radius: 50%;
+        display: flex; justify-content: center; align-items: center;
+        box-shadow: 0 0 50px rgba(255, 231, 71, 0.4);
+      }
+      [data-composition-id="scene4"] .ripple-ring {
+        position: absolute; width: 160px; height: 160px;
+        border: 4px solid #ffe747; border-radius: 50%;
+      }
+      [data-composition-id="scene4"] .structured-layout {
+        position: absolute; inset: 0;
+        display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 200px;
+      }
+      [data-composition-id="scene4"] .tier {
+        display: flex; gap: 120px;
+      }
+      [data-composition-id="scene4"] .arch-node {
+        width: 240px; height: 120px; background: #2d2734; border-radius: 12px;
+        display: flex; justify-content: center; align-items: center;
+        box-shadow: inset -2px -2px 8px rgba(0,0,0,0.5), 2px 2px 10px rgba(0,0,0,0.4);
+        position: relative; overflow: hidden;
+      }
+      [data-composition-id="scene4"] .arch-node::before {
+        content: ''; position: absolute; inset: 0; border: 2px solid; border-radius: 12px; opacity: 0.5;
+      }
+      [data-composition-id="scene4"] .web-node::before { border-color: #4ad5e8; }
+      [data-composition-id="scene4"] .db-node::before { border-color: #51b1fb; }
+      [data-composition-id="scene4"] .label {
+        font-size: 24px; font-weight: 700;
+      }
+      [data-composition-id="scene4"] .data-streams {
+        position: absolute; inset: 0;
+      }
+      [data-composition-id="scene4"] .stream {
+        position: absolute; width: 4px; height: 200px; background: #4ad5e8;
+        transform-origin: top; box-shadow: 0 0 20px #4ad5e8;
+      }
+    </style>
+    
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl4 = gsap.timeline({ paused: true });
+      const compId4 = "scene4";
+      const q4 = gsap.utils.selector(`[data-composition-id="${compId4}"]`);
+
+      // Set initials
+      tl4.set(q4(".core-idea"), { scale: 0, opacity: 0 });
+      tl4.set(q4(".ripple-ring"), { scale: 1, opacity: 0 });
+      tl4.set(q4(".arch-node"), { scale: 0, opacity: 0 });
+      tl4.set(q4(".stream"), { scaleY: 0, opacity: 0 });
+      
+      // 0:00 - 0:07 Collapse
+      // Floating mess animates gently then collapses
+      q4(".mess").forEach((el, i) => {
+        tl4.to(el, { y: "-=20", yoyo: true, repeat: 10, duration: 0.5 }, 0.5);
+        // Collapse to center
+        tl4.to(el, { top: "50%", left: "50%", xPercent: -50, yPercent: -50, scale: 0, opacity: 0, duration: 1, ease: "power3.in" }, 3 + i * 0.1);
+      });
+      
+      // Idea pops out
+      tl4.to(q4(".core-idea"), { scale: 1, opacity: 1, duration: 0.8, ease: "elastic.out(1, 0.5)" }, 4);
+      
+      // 0:07 - 0:14 Ripple and structural reorganization
+      // Ripple expands
+      tl4.to(q4(".ripple-ring"), { opacity: 1, duration: 0.1 }, 7);
+      tl4.to(q4(".ripple-ring"), { scale: 10, opacity: 0, duration: 1.5, ease: "power2.out" }, 7.1);
+      
+      // Core idea fades out or transforms
+      tl4.to(q4(".core-idea"), { scale: 0, opacity: 0, duration: 0.5 }, 7.2);
+      
+      // Structure snaps in
+      q4(".arch-node").forEach((el, i) => {
+        tl4.to(el, { scale: 1, opacity: 1, duration: 0.8, ease: "back.out(1.5)" }, 7.5 + i * 0.1);
+      });
+
+      // 0:14 - 0:20 Streams flow
+      q4(".stream").forEach((el, i) => {
+        tl4.to(el, { opacity: 1, duration: 0.1 }, 10.5 + i * 0.2);
+        tl4.to(el, { scaleY: 1, duration: 1, ease: "power2.out" }, 10.6 + i * 0.2);
+        
+        // Let it flow down
+        tl4.to(el, { y: 100, opacity: 0, duration: 1, ease: "power2.in" }, 12 + i * 0.2);
+      });
+
+      window.__timelines[compId4] = tl4;
+    </script>
+  </div>
+</template>

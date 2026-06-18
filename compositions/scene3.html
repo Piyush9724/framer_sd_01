@@ -1,0 +1,210 @@
+<template id="scene3-template">
+  <div data-composition-id="scene3" data-width="1920" data-height="1080">
+    <div class="scene-content">
+      <div class="camera-view">
+        
+        <!-- Top Area: Server under attack -->
+        <div class="top-area">
+           <div class="server-node">
+             <div class="node-glow"></div>
+             <div class="node-box"></div>
+             <div class="error-icon">
+                <svg viewBox="0 0 24 24" width="80" height="80"><path fill="#ee5968" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+             </div>
+           </div>
+           <!-- Particles -->
+           <div class="particle p1" style="top: -200px; left: -200px; background: #ff8a00"></div>
+           <div class="particle p2" style="top: -300px; left: 100px; background: #ff54bb"></div>
+           <div class="particle p3" style="top: -150px; left: 300px; background: #ff8a00"></div>
+           <div class="particle p4" style="top: 100px; left: -300px; background: #ff54bb"></div>
+           <div class="particle p5" style="top: 200px; left: 250px; background: #ff8a00"></div>
+        </div>
+
+        <!-- Bottom Area: Assembly Line -->
+        <div class="bottom-area" data-layout-allow-overflow>
+           <div class="track-line"></div>
+           
+           <div class="problem-node" id="prob-1" style="transform: translateX(-500px)">
+              <div class="node-base"></div>
+              <div class="node-label">CPU Overload</div>
+              <div class="fix-component">
+                 <svg viewBox="0 0 24 24" width="60" height="60"><path fill="#2d2734" d="M12 2L2 10l3 12h14l3-12L12 2zm0 2.5l7 5.5-2 9H7l-2-9 7-5.5z"/></svg>
+              </div>
+           </div>
+           
+           <div class="problem-node" id="prob-2" style="transform: translateX(0)">
+              <div class="node-base"></div>
+              <div class="node-label">Slow Queries</div>
+              <div class="fix-component">
+                 <svg viewBox="0 0 24 24" width="60" height="60"><path fill="#2d2734" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              </div>
+           </div>
+           
+           <div class="problem-node" id="prob-3" style="transform: translateX(500px)">
+              <div class="node-base"></div>
+              <div class="node-label">Network Bottleneck</div>
+              <div class="fix-component">
+                 <svg viewBox="0 0 24 24" width="60" height="60"><path fill="#2d2734" d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-1.04-2.042c-2.45-.632-4.47-2.617-5.32-5.06h3.407c.224 2.146.904 4.092 1.913 5.06zm2.08 0c1.009-.968 1.69-2.914 1.913-5.06h3.407c-.85 2.443-2.87 4.428-5.32 5.06zm-7.614-7.06A8.026 8.026 0 0112 4.043v-.001C6.556 4.042 2.052 8.441 2.01 13.88h3.415zm10.16.018h3.415A8.028 8.028 0 0012 4.042v-.001a7.973 7.973 0 013.586 8.857z"/></svg>
+              </div>
+           </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <style>
+      [data-composition-id="scene3"] {
+        position: relative;
+        background-color: #1c1624;
+        background-image: radial-gradient(circle at center, #2d2734 0%, #1c1624 70%);
+        font-family: "Inter", sans-serif;
+        color: #f4f1f8;
+        overflow: hidden;
+      }
+      [data-composition-id="scene3"] .scene-content {
+        position: relative;
+        width: 100%; height: 100%;
+        display: flex; justify-content: center; align-items: center;
+      }
+      [data-composition-id="scene3"] .camera-view {
+        position: absolute;
+        width: 1920px; height: 1080px;
+        top: 0; left: 0;
+      }
+      
+      /* TOP AREA */
+      [data-composition-id="scene3"] .top-area {
+        position: absolute;
+        top: 0; left: 0;
+        width: 1920px; height: 1080px;
+        display: flex; justify-content: center; align-items: center;
+      }
+      [data-composition-id="scene3"] .server-node {
+        position: relative;
+        width: 240px; height: 240px;
+        display: flex; justify-content: center; align-items: center;
+      }
+      [data-composition-id="scene3"] .node-box {
+        width: 200px; height: 200px;
+        background: #2d2734; border-radius: 16px;
+        box-shadow: inset -4px -4px 10px rgba(0,0,0,0.5), 4px 4px 20px rgba(0,0,0,0.4);
+      }
+      [data-composition-id="scene3"] .node-glow {
+        position: absolute; top: 16px; left: 16px;
+        width: 208px; height: 208px; border-radius: 20px;
+        background: linear-gradient(135deg, #ff8465, #ff62a3);
+      }
+      [data-composition-id="scene3"] .error-icon {
+        position: absolute; top: -60px; right: -60px;
+        background: rgba(45, 39, 52, 0.9); border-radius: 50%;
+        padding: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      }
+      [data-composition-id="scene3"] .particle {
+        position: absolute; width: 30px; height: 30px; border-radius: 50%;
+        box-shadow: 0 0 20px currentColor; filter: blur(2px);
+      }
+      
+      /* BOTTOM AREA */
+      [data-composition-id="scene3"] .bottom-area {
+        position: absolute;
+        top: 1500px; left: 0;
+        width: 1920px; height: 1080px;
+        display: flex; justify-content: center; align-items: center;
+      }
+      [data-composition-id="scene3"] .track-line {
+        position: absolute; top: 50%; left: 0; width: 3000px; height: 16px;
+        background: #55505b; transform: translateY(-50%); border-radius: 8px;
+      }
+      [data-composition-id="scene3"] .problem-node {
+        position: absolute; top: 50%; left: 50%;
+        display: flex; flex-direction: column; align-items: center;
+      }
+      [data-composition-id="scene3"] .node-base {
+        width: 80px; height: 80px; background: #ee5968; /* coral-red */
+        border-radius: 12px; margin-top: -40px; box-shadow: 0 0 30px rgba(238, 89, 104, 0.5);
+      }
+      [data-composition-id="scene3"] .node-label {
+        position: absolute; top: 80px; font-size: 28px; font-weight: 700;
+        color: #ee5968; white-space: nowrap;
+      }
+      [data-composition-id="scene3"] .fix-component {
+        position: absolute; top: -200px;
+        width: 100px; height: 100px; background: #58df8c; /* mint-green */
+        border-radius: 20px; display: flex; justify-content: center; align-items: center;
+        box-shadow: 0 10px 40px rgba(88, 223, 140, 0.6);
+      }
+    </style>
+    
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl3 = gsap.timeline({ paused: true });
+      
+      const compId3 = "scene3";
+      const q3 = gsap.utils.selector(`[data-composition-id="${compId3}"]`);
+
+      // Initial state
+      tl3.set(q3(".camera-view"), { y: 0, x: 0 });
+      tl3.set(q3(".error-icon"), { scale: 0, opacity: 0 });
+      tl3.set(q3(".particle"), { scale: 0, opacity: 0 });
+      tl3.set(q3(".fix-component"), { y: -300, opacity: 0 });
+      tl3.set(q3(".node-base"), { backgroundColor: "#ee5968", scale: 0 });
+      tl3.set(q3(".node-label"), { opacity: 0, y: 20 });
+      tl3.set(q3(".track-line"), { scaleX: 0 });
+      
+      // 0:00 - 0:07 (duration 23s)
+      // Traffic particles fly into the server box
+      q3(".particle").forEach((el, i) => {
+        tl3.to(el, { scale: 1, opacity: 1, duration: 0.5 }, 0.5 + i * 0.1);
+        tl3.to(el, { x: -parseFloat(el.style.left), y: -parseFloat(el.style.top), duration: 0.8, ease: "power2.in" }, 1 + i * 0.2);
+        tl3.to(el, { opacity: 0, duration: 0.1 }, 1.8 + i * 0.2);
+      });
+
+      // Box jiggles
+      tl3.to(q3(".server-node"), { x: "+=20", yoyo: true, repeat: 15, duration: 0.05 }, 1.5);
+      
+      // Error icon pops and flashes
+      tl3.to(q3(".error-icon"), { scale: 1, opacity: 1, duration: 0.5, ease: "elastic.out(1, 0.5)" }, 2);
+      tl3.to(q3(".error-icon svg path"), { fill: "#f4f1f8", yoyo: true, repeat: 5, duration: 0.2 }, 2.5);
+
+      // 0:07 - 0:14 Camera pans down
+      tl3.to(q3(".camera-view"), { y: -1500, duration: 2, ease: "power3.inOut" }, 4.5);
+      
+      // Assembly line draws in
+      tl3.to(q3(".track-line"), { scaleX: 1, duration: 1, ease: "power2.out" }, 5.5);
+      
+      // Nodes light up sequentially
+      [1, 2, 3].forEach((num, i) => {
+        tl3.to(q3(`#prob-${num} .node-base`), { scale: 1, duration: 0.5, ease: "back.out(1.5)" }, 6.5 + i * 0.3);
+        tl3.to(q3(`#prob-${num} .node-label`), { opacity: 1, y: 0, duration: 0.4 }, 6.6 + i * 0.3);
+      });
+
+      // 0:14 - 0:23 Camera slides right and components snap
+      // The camera will slide left (-x) so content moves right
+      tl3.to(q3(".camera-view"), { x: -300, duration: 2, ease: "power2.inOut" }, 9);
+      
+      // Fix 1
+      tl3.to(q3("#prob-1 .fix-component"), { y: 0, opacity: 1, duration: 0.6, ease: "bounce.out" }, 10.5);
+      tl3.to(q3("#prob-1 .node-base"), { backgroundColor: "#58df8c", duration: 0.3 }, 10.8);
+      tl3.to(q3("#prob-1 .node-label"), { color: "#58df8c", duration: 0.3 }, 10.8);
+      
+      // Camera slides more
+      tl3.to(q3(".camera-view"), { x: -800, duration: 2, ease: "power2.inOut" }, 12);
+      
+      // Fix 2
+      tl3.to(q3("#prob-2 .fix-component"), { y: 0, opacity: 1, duration: 0.6, ease: "bounce.out" }, 13.5);
+      tl3.to(q3("#prob-2 .node-base"), { backgroundColor: "#58df8c", duration: 0.3 }, 13.8);
+      tl3.to(q3("#prob-2 .node-label"), { color: "#58df8c", duration: 0.3 }, 13.8);
+      
+      // Camera slides more
+      tl3.to(q3(".camera-view"), { x: -1300, duration: 2, ease: "power2.inOut" }, 15);
+      
+      // Fix 3
+      tl3.to(q3("#prob-3 .fix-component"), { y: 0, opacity: 1, duration: 0.6, ease: "bounce.out" }, 16.5);
+      tl3.to(q3("#prob-3 .node-base"), { backgroundColor: "#58df8c", duration: 0.3 }, 16.8);
+      tl3.to(q3("#prob-3 .node-label"), { color: "#58df8c", duration: 0.3 }, 16.8);
+
+      window.__timelines[compId3] = tl3;
+    </script>
+  </div>
+</template>

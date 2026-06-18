@@ -1,0 +1,215 @@
+<template id="scene2-template">
+  <div data-composition-id="scene2" data-width="1920" data-height="1080">
+    <div class="scene-content">
+      
+      <!-- Central Server Box -->
+      <div class="central-wrapper">
+         <div class="server-node">
+           <div class="node-glow"></div>
+           <div class="node-box"></div>
+         </div>
+      </div>
+      
+      <!-- Orbiting components -->
+      <div class="orbit-container">
+        <!-- Load Balancer -->
+        <div class="orbit-pivot" id="pivot-lb">
+          <div class="orbit-node node-lb">
+             <svg viewBox="0 0 24 24" width="80" height="80">
+               <path fill="#51b1fb" d="M12 2L2 10l3 12h14l3-12L12 2zm0 2.5l7 5.5-2 9H7l-2-9 7-5.5z"/>
+             </svg>
+             <div class="node-label">Load Balancer</div>
+          </div>
+        </div>
+        
+        <!-- Cache -->
+        <div class="orbit-pivot" id="pivot-cache">
+          <div class="orbit-node node-cache">
+             <svg viewBox="0 0 24 24" width="80" height="80">
+               <path fill="#ffe747" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+             </svg>
+             <div class="node-label">Cache</div>
+          </div>
+        </div>
+        
+        <!-- CDN -->
+        <div class="orbit-pivot" id="pivot-cdn">
+          <div class="orbit-node node-cdn">
+             <svg viewBox="0 0 24 24" width="80" height="80">
+               <path fill="#4ad5e8" d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-1.04-2.042c-2.45-.632-4.47-2.617-5.32-5.06h3.407c.224 2.146.904 4.092 1.913 5.06zm2.08 0c1.009-.968 1.69-2.914 1.913-5.06h3.407c-.85 2.443-2.87 4.428-5.32 5.06zm-7.614-7.06A8.026 8.026 0 0112 4.043v-.001C6.556 4.042 2.052 8.441 2.01 13.88h3.415zm10.16.018h3.415A8.028 8.028 0 0012 4.042v-.001a7.973 7.973 0 013.586 8.857z"/>
+             </svg>
+             <div class="node-label">CDN</div>
+          </div>
+        </div>
+        
+        <!-- Sharding -->
+        <div class="orbit-pivot" id="pivot-shard">
+          <div class="orbit-node node-shard">
+             <svg viewBox="0 0 24 24" width="80" height="80">
+               <path fill="#dab2ff" d="M4 5c0-1.657 3.582-3 8-3s8 1.343 8 3-3.582 3-8 3-8-1.343-8-3zM4 11c0 1.657 3.582 3 8 3s8-1.343 8-3m-16 6c0 1.657 3.582 3 8 3s8-1.343 8-3"/>
+             </svg>
+             <div class="node-label">Sharding</div>
+          </div>
+        </div>
+        
+        <!-- Replication -->
+        <div class="orbit-pivot" id="pivot-rep">
+          <div class="orbit-node node-rep">
+             <svg viewBox="0 0 24 24" width="80" height="80">
+               <path fill="#b977f8" d="M4 5c0-1.657 3.582-3 8-3s8 1.343 8 3-3.582 3-8 3-8-1.343-8-3zM4 11c0 1.657 3.582 3 8 3s8-1.343 8-3m-16 6c0 1.657 3.582 3 8 3s8-1.343 8-3"/>
+             </svg>
+             <div class="node-label">Replication</div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- The Red Slash -->
+      <div class="red-slash"></div>
+    </div>
+
+    <style>
+      [data-composition-id="scene2"] {
+        position: relative;
+        background-color: #2d2734; /* Dark grid space background from previous scene */
+        background-size: 100px 100px;
+        background-image: linear-gradient(to right, #1c1624 2px, transparent 2px), linear-gradient(to bottom, #1c1624 2px, transparent 2px);
+        font-family: "Inter", sans-serif;
+        color: #f4f1f8;
+        overflow: hidden;
+      }
+      [data-composition-id="scene2"] .scene-content {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      [data-composition-id="scene2"] .central-wrapper {
+        position: absolute;
+        top: 50%; left: 50%;
+        transform: translate(-50%, -50%);
+      }
+      [data-composition-id="scene2"] .server-node {
+        position: relative;
+        width: 240px;
+        height: 240px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      [data-composition-id="scene2"] .node-box {
+        width: 200px;
+        height: 200px;
+        background: #2d2734;
+        border-radius: 16px;
+        box-shadow: inset -4px -4px 10px rgba(0,0,0,0.5), 4px 4px 20px rgba(0,0,0,0.4);
+        position: relative;
+      }
+      [data-composition-id="scene2"] .node-glow {
+        position: absolute;
+        top: 16px; left: 16px;
+        width: 208px; height: 208px;
+        border-radius: 20px;
+        background: linear-gradient(135deg, #ff8465, #ff62a3);
+      }
+      [data-composition-id="scene2"] .orbit-container {
+        position: absolute;
+        top: 50%; left: 50%;
+        width: 0; height: 0;
+      }
+      [data-composition-id="scene2"] .orbit-pivot {
+        position: absolute;
+        top: 0; left: 0;
+      }
+      [data-composition-id="scene2"] .orbit-node {
+        position: absolute;
+        width: 120px; height: 120px;
+        top: -60px; left: -60px;
+        background: #1c1624;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      }
+      [data-composition-id="scene2"] .node-label {
+        position: absolute;
+        top: 130px;
+        font-size: 24px;
+        font-weight: 700;
+        white-space: nowrap;
+        background: rgba(45, 39, 52, 0.8);
+        padding: 8px 16px;
+        border-radius: 8px;
+        opacity: 0;
+      }
+      [data-composition-id="scene2"] .red-slash {
+        position: absolute;
+        top: -10%; left: 50%;
+        width: 20px;
+        height: 120%;
+        background: #ee5968;
+        transform: rotate(20deg) scaleY(0);
+        box-shadow: 0 0 40px rgba(238, 89, 104, 0.8);
+        transform-origin: center;
+      }
+    </style>
+    
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl2 = gsap.timeline({ paused: true });
+      
+      const compId2 = "scene2";
+      const q2 = gsap.utils.selector(`[data-composition-id="${compId2}"]`);
+
+      // Set initial state
+      tl2.set(q2(".central-wrapper"), { x: 0 }); // starts center
+      
+      // We'll place nodes on a circle of radius R=400.
+      const R = 400;
+      const nodes = ["#pivot-lb", "#pivot-cache", "#pivot-cdn", "#pivot-shard", "#pivot-rep"];
+      nodes.forEach((id, i) => {
+        const angle = (i / nodes.length) * Math.PI * 2;
+        tl2.set(q2(id), { x: Math.cos(angle) * R * 2, y: Math.sin(angle) * R * 2, scale: 0, opacity: 0 }); // start far and hidden
+      });
+
+      // 0:00 - 0:07 (Scene 2 is 0:15 - 0:32, so duration is 17s. This means our timeline is 0-17s)
+      // They fly in elastically
+      nodes.forEach((id, i) => {
+        const angle = (i / nodes.length) * Math.PI * 2;
+        tl2.to(q2(id), { 
+           x: Math.cos(angle) * R, 
+           y: Math.sin(angle) * R, 
+           scale: 1, 
+           opacity: 1, 
+           duration: 1.5, 
+           ease: "elastic.out(1, 0.5)" 
+        }, 0.5 + i * 0.1);
+      });
+
+      // Orbit animation (rotate the container, counter-rotate the nodes)
+      tl2.fromTo(q2(".orbit-container"), { rotation: 0 }, { rotation: 360, duration: 16, ease: "none" }, 0);
+      tl2.fromTo(q2(".orbit-node"), { rotation: 0 }, { rotation: -360, duration: 16, ease: "none" }, 0);
+
+      // 0:07 - 0:12 The Chaos Jitter
+      // Spin faster - we just add more rotation to the container
+      tl2.to(q2(".orbit-container"), { rotation: "+=360", duration: 5, ease: "power2.inOut" }, 7);
+      tl2.to(q2(".orbit-node"), { rotation: "-=360", duration: 5, ease: "power2.inOut" }, 7);
+      
+      // Jitter and labels appear
+      tl2.to(q2(".orbit-node"), { x: "+=15", y: "-=15", yoyo: true, repeat: 10, duration: 0.2 }, 7);
+      tl2.to(q2(".node-label"), { opacity: 1, y: -10, duration: 0.5, stagger: 0.1 }, 7.5);
+
+      // 0:12 - 0:17 The Disconnect
+      // Icons group to the left, central box moves to the right
+      tl2.to(q2(".central-wrapper"), { x: 400, duration: 1.5, ease: "power3.inOut" }, 12);
+      tl2.to(q2(".orbit-container"), { x: -400, duration: 1.5, ease: "power3.inOut" }, 12);
+      
+      // The slash appears
+      tl2.to(q2(".red-slash"), { scaleY: 1, duration: 0.8, ease: "expo.out" }, 13);
+      
+      window.__timelines[compId2] = tl2;
+    </script>
+  </div>
+</template>

@@ -1,0 +1,141 @@
+<template id="scene5-template">
+  <div data-composition-id="scene5" data-width="1920" data-height="1080">
+    <div class="scene-content">
+      <div class="perspective-wrapper">
+         <div class="blueprint-plane">
+            <!-- Grid and Path -->
+            <svg class="grid-svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+               <pattern id="gridPattern" width="100" height="100" patternUnits="userSpaceOnUse">
+                  <path d="M 100 0 L 0 0 0 100" fill="none" stroke="#2d2734" stroke-width="2" stroke-dasharray="5,5"/>
+               </pattern>
+               <rect class="grid-rect" width="1920" height="1080" fill="url(#gridPattern)" />
+               
+               <path class="draw-path" fill="none" stroke="#8b8497" stroke-width="8" stroke-dasharray="20,20" d="M 300 800 L 300 400 L 960 400 L 960 800 L 1600 800 L 1600 400" />
+            </svg>
+            
+            <div class="step-wrapper" style="top: 400px; left: 300px">
+               <div class="step-node">01</div>
+            </div>
+            <div class="step-wrapper" style="top: 400px; left: 960px">
+               <div class="step-node">02</div>
+            </div>
+            <div class="step-wrapper" style="top: 400px; left: 1600px">
+               <div class="step-node">03</div>
+            </div>
+         </div>
+      </div>
+      
+      <!-- Center Call to Action CTA -->
+      <div class="cta-container">
+         <div class="cta-pulse"></div>
+         <div class="cta-cursor">
+            <svg viewBox="0 0 24 24" width="160" height="160" style="filter: drop-shadow(10px 10px 20px rgba(0,0,0,0.5))">
+               <path fill="#ff2e95" d="M7 2l12 11.2-5.8.5 3.3 7.3-2.25.9-3.2-7.4-4.4 4.7z" />
+            </svg>
+         </div>
+      </div>
+    </div>
+
+    <style>
+      [data-composition-id="scene5"] {
+        position: relative;
+        background-color: #1c1624;
+        font-family: "Inter", sans-serif;
+        color: #f4f1f8;
+        overflow: hidden;
+      }
+      [data-composition-id="scene5"] .scene-content {
+        position: relative; width: 100%; height: 100%;
+        display: flex; justify-content: center; align-items: center;
+      }
+      [data-composition-id="scene5"] .perspective-wrapper {
+        position: absolute; inset: 0;
+        perspective: 1200px;
+        display: flex; justify-content: center; align-items: center;
+      }
+      [data-composition-id="scene5"] .blueprint-plane {
+        width: 1920px; height: 1080px;
+        transform-style: preserve-3d;
+        position: relative;
+      }
+      [data-composition-id="scene5"] .grid-svg {
+        position: absolute; top: 0; left: 0;
+      }
+      [data-composition-id="scene5"] .step-wrapper {
+        position: absolute; width: 120px; height: 120px;
+        transform: translate(-50%, -50%);
+        perspective: 800px; transform-style: preserve-3d;
+      }
+      [data-composition-id="scene5"] .step-node {
+        width: 100%; height: 100%;
+        background: #f4f1f8; color: #1c1624;
+        border-radius: 50%; font-size: 48px; font-weight: 800;
+        display: flex; justify-content: center; align-items: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      }
+      [data-composition-id="scene5"] .cta-container {
+        position: absolute; top: 60%; left: 50%;
+        width: 160px; height: 160px;
+        transform: translate(-50%, -50%);
+      }
+      [data-composition-id="scene5"] .cta-pulse {
+        position: absolute; inset: 0;
+        background: #ff2e95; border-radius: 50%; opacity: 0;
+        transform-origin: center;
+      }
+      [data-composition-id="scene5"] .cta-cursor {
+        position: absolute; top: 0; left: 0;
+      }
+    </style>
+    
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl5 = gsap.timeline({ paused: true });
+      const compId5 = "scene5";
+      const q5 = gsap.utils.selector(`[data-composition-id="${compId5}"]`);
+
+      // Initial States
+      tl5.set(q5(".grid-rect"), { opacity: 0 });
+      tl5.set(q5(".step-wrapper"), { scale: 0, opacity: 0 });
+      tl5.set(q5(".cta-container"), { scale: 0, opacity: 0 });
+      
+      // Dash array animation setup
+      tl5.set(q5(".draw-path"), { strokeDasharray: "4000, 4000", strokeDashoffset: 4000 });
+
+      // 0:00 - 0:07 (Scene 5 duration is 15s)
+      // Plane starts flat
+      tl5.set(q5(".blueprint-plane"), { rotationX: 0, scale: 1 });
+      
+      // Grid fades in
+      tl5.to(q5(".grid-rect"), { opacity: 1, duration: 1 }, 0.5);
+      
+      // Path draws
+      tl5.to(q5(".draw-path"), { strokeDashoffset: 0, duration: 4, ease: "power2.inOut" }, 1);
+      
+      // Steps pop up along path
+      q5(".step-wrapper").forEach((el, i) => {
+        tl5.to(el, { scale: 1, opacity: 1, duration: 0.6, ease: "back.out(1.5)" }, 2 + i * 0.8);
+      });
+
+      // 0:07 - 0:15 Tilt to 3D perspective and CTA
+      // Tilt the blueprint plane
+      tl5.to(q5(".blueprint-plane"), { rotationX: 60, scale: 1.2, y: 150, duration: 3, ease: "power3.inOut" }, 7);
+      
+      // Counter-rotate the steps so they stand up
+      q5(".step-wrapper").forEach((el, i) => {
+        tl5.to(el, { rotationX: -60, duration: 3, ease: "power3.inOut" }, 7);
+      });
+
+      // CTA cursor flies in and pulses
+      tl5.fromTo(q5(".cta-container"), { y: 200, scale: 0, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 1, ease: "elastic.out(1, 0.5)" }, 9);
+      
+      // Pulse animation repeats
+      tl5.to(q5(".cta-pulse"), { scale: 2, opacity: 0, duration: 1.5, repeat: 3, ease: "power2.out" }, 10);
+      
+      // Final fade out to black at the very end (this is allowed per rules for final scene)
+      tl5.to(q5(".scene-content"), { opacity: 0, duration: 1, ease: "power2.in" }, 14);
+
+      window.__timelines[compId5] = tl5;
+    </script>
+  </div>
+</template>

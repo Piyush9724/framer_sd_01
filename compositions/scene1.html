@@ -1,0 +1,196 @@
+<template id="scene1-template">
+  <div data-composition-id="scene1" data-width="1920" data-height="1080">
+    <div class="scene-content">
+      <!-- Grid background, initially hidden -->
+      <div class="grid-bg"></div>
+      
+      <!-- Main view that gets "pulled back" -->
+      <div class="camera-view">
+        <div class="canvas-board">
+          <div class="architecture-layout">
+            <div class="cloud-node">
+               <!-- SVG Cloud -->
+               <svg viewBox="0 0 24 24" width="80" height="80">
+                 <path fill="#f4f1f8" d="M17.5 19C19.9853 19 22 16.9853 22 14.5C22 12.1325 20.1786 10.1901 17.8631 10.0232C17.4328 6.6433 14.5658 4 11 4C7.13401 4 4 7.13401 4 11C4 11.2338 4.01148 11.4649 4.03362 11.6923C2.31349 12.2743 1 13.9168 1 15.8571C1 18.1451 2.85482 20 5.14286 20H17.5V19Z" />
+               </svg>
+            </div>
+            
+            <div class="connection-pipe">
+                <div class="pulse"></div>
+            </div>
+            
+            <div class="server-node">
+               <div class="node-glow"></div>
+               <div class="node-box"></div>
+               <div class="users-label">1,000,000 USERS</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Marker pen that flies in and draws -->
+      <div class="marker-pen">
+         <svg viewBox="0 0 24 24" width="80" height="80">
+            <path fill="#b9b2c6" d="M2 22L5 21L18 8L15 5L2 18V22ZM16 4L19 1L22 4L19 7L16 4Z"/>
+         </svg>
+      </div>
+    </div>
+
+    <style>
+      [data-composition-id="scene1"] {
+        position: relative;
+        background-color: #1c1624;
+        font-family: "Inter", sans-serif;
+        color: #f4f1f8;
+        overflow: hidden;
+      }
+      [data-composition-id="scene1"] .scene-content {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      [data-composition-id="scene1"] .grid-bg {
+        position: absolute;
+        inset: -50%;
+        background-size: 100px 100px;
+        background-image: linear-gradient(to right, #2d2734 2px, transparent 2px), linear-gradient(to bottom, #2d2734 2px, transparent 2px);
+      }
+      [data-composition-id="scene1"] .camera-view {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transform-origin: center;
+      }
+      [data-composition-id="scene1"] .canvas-board {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      [data-composition-id="scene1"] .architecture-layout {
+        display: flex;
+        align-items: center;
+        gap: 60px;
+      }
+      [data-composition-id="scene1"] .cloud-node {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 160px;
+        height: 160px;
+        background: #2d2734;
+        border-radius: 50%;
+        box-shadow: inset -4px -4px 10px rgba(0,0,0,0.5), 4px 4px 15px rgba(0,0,0,0.4);
+      }
+      [data-composition-id="scene1"] .connection-pipe {
+        width: 200px;
+        height: 8px;
+        background: #55505b;
+        border-radius: 4px;
+        position: relative;
+        overflow: hidden;
+      }
+      [data-composition-id="scene1"] .pulse {
+        position: absolute;
+        top: 0; left: 0; bottom: 0;
+        width: 60px;
+        background: #51b1fb;
+        border-radius: 4px;
+      }
+      [data-composition-id="scene1"] .server-node {
+        position: relative;
+        width: 240px;
+        height: 240px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      [data-composition-id="scene1"] .node-box {
+        width: 200px;
+        height: 200px;
+        background: #2d2734;
+        border-radius: 16px;
+        box-shadow: inset -4px -4px 10px rgba(0,0,0,0.5), 4px 4px 20px rgba(0,0,0,0.4);
+        position: relative;
+      }
+      [data-composition-id="scene1"] .node-glow {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        width: 208px;
+        height: 208px;
+        border-radius: 20px;
+        background: linear-gradient(135deg, #ff8465, #ff62a3);
+      }
+      [data-composition-id="scene1"] .users-label {
+        position: absolute;
+        top: -80px;
+        font-size: 64px;
+        font-weight: 800;
+        color: #ff2e95;
+        text-shadow: 0 10px 20px rgba(255, 46, 149, 0.4);
+        white-space: nowrap;
+      }
+      [data-composition-id="scene1"] .marker-pen {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        filter: drop-shadow(10px 10px 15px rgba(0,0,0,0.5));
+      }
+    </style>
+    
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      
+      const compId = "scene1";
+      const q = gsap.utils.selector(`[data-composition-id="${compId}"]`);
+
+      // Set initial states
+      tl.set(q(".grid-bg"), { opacity: 0 });
+      tl.set(q(".node-glow"), { opacity: 0 });
+      tl.set(q(".architecture-layout"), { x: 210 });
+      tl.set(q(".cloud-node"), { opacity: 0, scale: 0 });
+      tl.set(q(".connection-pipe"), { opacity: 0, scaleX: 0 });
+      tl.set(q(".pulse"), { opacity: 0, x: -60 });
+      
+      // 0:00 - 0:04 marker sketches
+      tl.fromTo(q(".marker-pen"), { opacity: 0, x: 200, y: 100 }, { opacity: 1, x: 60, y: -60, duration: 1, ease: "power2.out" }, 0.2);
+      
+      // Draw the box
+      tl.fromTo(q(".node-box"), { scale: 0 }, { scale: 1, duration: 1, ease: "back.out(1.2)" }, 1.2);
+      tl.to(q(".marker-pen"), { x: -100, y: 100, opacity: 0, duration: 0.8, ease: "power2.in" }, 2.0);
+      
+      // Box glow appears
+      tl.to(q(".node-glow"), { opacity: 1, duration: 0.5 }, 2.5);
+
+      // 0:04 - 0:09 1,000,000 USERS pops out
+      tl.fromTo(q(".users-label"), { opacity: 0, scale: 0.2, y: 0 }, { opacity: 1, scale: 1, y: 0, duration: 1, ease: "elastic.out(1, 0.5)" }, 3.5);
+      
+      // Camera pulls back (scale down) and grid reveals
+      tl.to(q(".camera-view"), { scale: 0.7, duration: 2, ease: "power2.inOut" }, 4.5);
+      tl.to(q(".grid-bg"), { opacity: 1, duration: 2 }, 4.5);
+      
+      // 0:09 - 0:15 Camera dollys left (architecture-layout shifts right so cloud comes into view)
+      tl.to(q(".architecture-layout"), { x: 0, duration: 1.5, ease: "power2.inOut" }, 9);
+      
+      // Cloud and pipe snap in
+      tl.to(q(".cloud-node"), { scale: 1, opacity: 1, duration: 0.8, ease: "back.out(1.5)" }, 10.5);
+      tl.to(q(".connection-pipe"), { scaleX: 1, opacity: 1, transformOrigin: "right center", duration: 0.6, ease: "power2.out" }, 11);
+      
+      // Data pulse
+      tl.to(q(".pulse"), { opacity: 1, duration: 0.2 }, 11.8);
+      tl.to(q(".pulse"), { x: 260, duration: 1.2, ease: "linear" }, 12.0);
+      tl.to(q(".pulse"), { opacity: 0, duration: 0.2 }, 13.0);
+
+      window.__timelines[compId] = tl;
+    </script>
+  </div>
+</template>
